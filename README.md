@@ -1,0 +1,1 @@
+This project contains the client, backend, and frontend folders for the MediMon application, which is designed for managing patients and their vital parameters in intensive care units in hospitals. Please refer to the README.md file in each folder for installation and usage instructions.
