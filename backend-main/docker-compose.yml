@@ -1,0 +1,19 @@
+services:
+  rabbitmq:
+    image: rabbitmq:management
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:1562"
+  postgres:
+    image: postgres:16
+    volumes:
+      - ./pg-data:/var/lib/postgresql/data
+    hostname: postgres
+    container_name: postgres
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: medimon
+    restart: always

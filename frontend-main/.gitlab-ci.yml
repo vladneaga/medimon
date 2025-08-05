@@ -1,0 +1,47 @@
+stages:
+  - prepare
+  - build
+  - build_images
+
+services:
+  - name: docker:dind
+    command: ["--tls=false"]
+
+variables:
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_DRIVER: overlay2
+
+prepare_frontend:
+  image: node:22
+  stage: prepare
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1h
+
+build_frontend:
+  image: node:22
+  stage: build
+  dependencies:
+    - prepare_frontend
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1h
+
+build_image_frontend:
+  image: docker:24.0.5
+  stage: build_images
+  tags:
+    - dind
+  dependencies:
+    - build_frontend
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build  --pull --no-cache -t registry.it.hs-heilbronn.de/it/courses/mib/swlab2/swlab2-sose25/team-03/frontend .
+    - docker push registry.it.hs-heilbronn.de/it/courses/mib/swlab2/swlab2-sose25/team-03/frontend

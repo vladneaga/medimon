@@ -1,0 +1,26 @@
+ble:
+  device_name: "healthypi 5"
+  mac_address: "68:B6:B3:A6:26:16"
+  uuids:
+    heart_rate: "00002a37-0000-1000-8000-00805f9b34fb"
+    temperature: "00002a6e-0000-1000-8000-00805f9b34fb"
+    spo2: "00002a5e-0000-1000-8000-00805f9b34fb"
+    ecg: "00001424-0000-1000-8000-00805f9b34fb"
+
+
+rabbitmq:
+  #host: 192.168.15.35
+  #host: "172.20.10.8"
+  host: localhost
+  port: 5672
+  #user: "piuser"
+  #password: "passwort"
+  user: "guest"
+  password: "guest"
+  exchange: "vitals.topic.measurements"
+
+device:
+  id: "1"
+
+
+
